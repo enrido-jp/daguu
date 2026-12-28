@@ -55,7 +55,7 @@
 
 ## 利用の条件
 
-プログラムは [MIT](LICENSE)、問題・文章・図は [CC BY 4.0](LICENSE-content.md) です。名前(打偶・DAGUU・円理堂)は許可の対象に含みません。引用の書き方は [CITATION.cff](CITATION.cff) にあります。
+プログラムは [MIT](LICENSE)、問題・文章・図は [CC BY 4.0](LICENSE-content.md) です。名前(打偶・DAGUU・円理堂)は許可の対象に含みません。引用には [doi:10.5281/zenodo.25722426](https://doi.org/10.5281/zenodo.25722426) をお使いください。常に最新版へつながる番号です。版ごとの番号は Zenodo のページに、引用の書き方は [CITATION.cff](CITATION.cff) にあります。
 
 ## 問い合わせ
 

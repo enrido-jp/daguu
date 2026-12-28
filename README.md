@@ -97,7 +97,8 @@ the list of minimal adjustment sets was identical to DAGitty's (December 2026).
 ## Licence and citation
 
 Code: [MIT](LICENSE). Problems, texts and pictures: [CC BY 4.0](LICENSE-content.md). The names are not licensed.
-To cite DAGUU, see [CITATION.cff](CITATION.cff).
+To cite DAGUU, use [doi:10.5281/zenodo.25722426](https://doi.org/10.5281/zenodo.25722426), which always leads to the latest version, or see
+[CITATION.cff](CITATION.cff). Each version also has its own DOI on Zenodo.
 
 ## Contact
 

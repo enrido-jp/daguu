@@ -4,6 +4,7 @@ title: "DAGUU: causal diagrams you can play with"
 type: software
 version: 0.1.0
 date-released: 2026-12-29
+doi: 10.5281/zenodo.25722426
 authors:
   - name: "円理堂 (enrido)"
     website: "https://enrido.jp"
