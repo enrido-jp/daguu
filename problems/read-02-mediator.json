@@ -1,0 +1,87 @@
+{
+  "format": 1,
+  "kind": "read",
+  "author": "円理堂 (enrido)",
+  "license": "CC-BY-4.0",
+  "fictional": true,
+  "sources": [],
+  "title": {
+    "ja": "薬の先にあるもの",
+    "en": "What lies beyond the drug"
+  },
+  "hint": {
+    "ja": "薬が効く途中の変数を合わせると、薬の働きまで消えます。",
+    "en": "If you adjust for a variable on the way from the drug to its effect, the drug's effect disappears too."
+  },
+  "explanation": {
+    "ja": "血圧の低下は、薬が効く途中の変数(媒介)です。ここで合わせると、効き目が消えて見えます。合わせるのは年齢だけです。",
+    "en": "Lower blood pressure is a step on the way to the drug's effect (a mediator). Adjusting for it makes the effect seem to vanish. Adjust for age only."
+  },
+  "nodes": [
+    {
+      "id": "c",
+      "name": {
+        "ja": "年齢",
+        "en": "Age"
+      },
+      "role": "measured",
+      "x": 480,
+      "y": 60
+    },
+    {
+      "id": "x",
+      "name": {
+        "ja": "薬",
+        "en": "Drug"
+      },
+      "role": "exposure",
+      "x": 230,
+      "y": 170
+    },
+    {
+      "id": "m",
+      "name": {
+        "ja": "血圧の低下",
+        "en": "Lower BP"
+      },
+      "role": "measured",
+      "x": 230,
+      "y": 300
+    },
+    {
+      "id": "y",
+      "name": {
+        "ja": "発作の予防",
+        "en": "Stroke prevention"
+      },
+      "role": "outcome",
+      "x": 440,
+      "y": 420
+    }
+  ],
+  "edges": [
+    {
+      "from": "c",
+      "to": "x",
+      "effect": 0.4
+    },
+    {
+      "from": "c",
+      "to": "y",
+      "effect": -0.4
+    },
+    {
+      "from": "x",
+      "to": "m",
+      "effect": 0.6
+    },
+    {
+      "from": "m",
+      "to": "y",
+      "effect": 0.5
+    }
+  ],
+  "expected": {
+    "minimalSets": [["c"]]
+  }
+}

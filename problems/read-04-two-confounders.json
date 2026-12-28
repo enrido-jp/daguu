@@ -1,0 +1,92 @@
+{
+  "format": 1,
+  "kind": "read",
+  "author": "円理堂 (enrido)",
+  "license": "CC-BY-4.0",
+  "fictional": true,
+  "sources": [],
+  "title": {
+    "ja": "裏の道が二本",
+    "en": "Two back-door paths"
+  },
+  "hint": {
+    "ja": "裏の道を1本ずつ数えてください。全部閉じる必要があります。",
+    "en": "Count the back-door paths one by one. All of them must be closed."
+  },
+  "explanation": {
+    "ja": "年齢と腎機能は、それぞれ別の裏の道を作ります。片方だけでは、もう片方が残ります。高齢の人や腎機能の低い人を避けて薬を使ったので、見かけでは実際より安全な薬に見えます。",
+    "en": "Age and kidney function each make their own back-door path. Adjusting for one leaves the other. Because the drug was avoided in older people and in people with poor kidney function, it looks safer than it really is."
+  },
+  "nodes": [
+    {
+      "id": "a",
+      "name": {
+        "ja": "年齢",
+        "en": "Age"
+      },
+      "role": "measured",
+      "x": 210,
+      "y": 50
+    },
+    {
+      "id": "b",
+      "name": {
+        "ja": "腎機能の低下",
+        "en": "Poor kidney function"
+      },
+      "role": "measured",
+      "x": 510,
+      "y": 60
+    },
+    {
+      "id": "x",
+      "name": {
+        "ja": "薬",
+        "en": "Drug"
+      },
+      "role": "exposure",
+      "x": 170,
+      "y": 250
+    },
+    {
+      "id": "y",
+      "name": {
+        "ja": "副作用なし",
+        "en": "No side effect"
+      },
+      "role": "outcome",
+      "x": 480,
+      "y": 410
+    }
+  ],
+  "edges": [
+    {
+      "from": "a",
+      "to": "x",
+      "effect": -0.4
+    },
+    {
+      "from": "a",
+      "to": "y",
+      "effect": -0.35
+    },
+    {
+      "from": "b",
+      "to": "x",
+      "effect": -0.4
+    },
+    {
+      "from": "b",
+      "to": "y",
+      "effect": -0.35
+    },
+    {
+      "from": "x",
+      "to": "y",
+      "effect": -0.15
+    }
+  ],
+  "expected": {
+    "minimalSets": [["a", "b"]]
+  }
+}

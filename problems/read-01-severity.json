@@ -1,0 +1,72 @@
+{
+  "format": 1,
+  "kind": "read",
+  "author": "円理堂 (enrido)",
+  "license": "CC-BY-4.0",
+  "fictional": true,
+  "sources": [],
+  "title": {
+    "ja": "重い人ほど薬を使う",
+    "en": "Sicker people get the drug"
+  },
+  "hint": {
+    "ja": "薬と結果の両方に矢印を出す変数が、見かけの差を作ります。",
+    "en": "A variable with arrows into both the drug and the outcome creates an apparent difference."
+  },
+  "explanation": {
+    "ja": "重症度は、薬にも回復にも効いています(交絡)。重い人ほど薬を使い、重い人ほど治りにくいので、薬は実際より悪く見えます。重症度でそろえると、裏の道が閉じます。",
+    "en": "Severity affects both the drug and recovery (confounding). Sicker people use the drug more and recover less, so the drug looks worse than it really is. Adjusting for severity closes the back-door path."
+  },
+  "nodes": [
+    {
+      "id": "c",
+      "name": {
+        "ja": "重症度",
+        "en": "Severity"
+      },
+      "role": "measured",
+      "x": 360,
+      "y": 60
+    },
+    {
+      "id": "x",
+      "name": {
+        "ja": "薬",
+        "en": "Drug"
+      },
+      "role": "exposure",
+      "x": 200,
+      "y": 240
+    },
+    {
+      "id": "y",
+      "name": {
+        "ja": "回復",
+        "en": "Recovery"
+      },
+      "role": "outcome",
+      "x": 470,
+      "y": 410
+    }
+  ],
+  "edges": [
+    {
+      "from": "c",
+      "to": "x",
+      "effect": 0.5
+    },
+    {
+      "from": "c",
+      "to": "y",
+      "effect": -0.5
+    },
+    {
+      "from": "x",
+      "to": "y",
+      "effect": 0.25
+    }
+  ],
+  "expected": {
+    "minimalSets": [["c"]]
+  }
+}

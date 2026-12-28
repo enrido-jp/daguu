@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>打偶 からくりのDAG</title>
+<link rel="stylesheet" href="css/board.css">
+</head>
+<body>
+<header>
+<h1>打偶<small>DAGUU からくりのDAG</small></h1>
+<p class="lead">DAG(有向非巡回グラフ。原因から結果へ矢印を引いた図)を、木と竹のからくりで組みました。変数は部品、矢印は竹の樋です。合わせると樋に戸が立ち、矢印がぶつかる升は傾いて漏れます。薬の本当の働きを取り出すには、どこに戸を立てればよいかを考えます。</p>
+<div class="row tabs"><button id="tabG">問題を解く</button><button id="tabT">自由に描く</button><a href="scales.html">目盛りのDAG(連続変数)へ</a></div>
+</header>
+<main class="wrap" id="main">
+<div class="left">
+  <div class="box row" id="tbar" hidden style="padding:6px 12px"></div>
+  <div class="box stage"><svg id="sv" role="group" aria-label="DAGの図"></svg><canvas id="cv" aria-hidden="true"></canvas></div>
+  <div class="box jp" id="jp" hidden></div>
+  <div class="box legend" id="lg"></div>
+</div>
+<div class="side" id="side"></div>
+</main>
+<footer class="refs" id="refs"></footer>
+<script src="src/lang.js"></script>
+<script src="src/problems.js"></script><script src="src/dagsim.js"></script><script src="src/daggim.js"></script><script src="src/figjump.js"></script><script src="src/refs.js"></script>
+<script src="src/pages/board.js"></script>
+</body>
+</html>

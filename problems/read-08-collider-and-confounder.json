@@ -1,0 +1,115 @@
+{
+  "format": 1,
+  "kind": "read",
+  "author": "円理堂 (enrido)",
+  "license": "CC-BY-4.0",
+  "fictional": true,
+  "sources": [],
+  "title": {
+    "ja": "合流点が裏の道も作るとき",
+    "en": "When a collider is also on a back-door path"
+  },
+  "hint": {
+    "ja": "重症度を合わせないと裏の道が残り、合わせると別の道が開きます。もう1つ足してください。",
+    "en": "If you do not adjust for severity, a back-door path remains; if you do, another path opens. Add one more variable."
+  },
+  "explanation": {
+    "ja": "重症度は交絡でもあり、合流点でもあります。重症度と、開いた道の途中にある家族歴か生活習慣のどちらかを合わせると、すべて閉じます。正解は2通りあります。",
+    "en": "Severity is both a confounder and a collider. Adjusting for severity plus either family history or lifestyle, which lie on the opened path, closes everything. There are two right answers."
+  },
+  "nodes": [
+    {
+      "id": "a",
+      "name": {
+        "ja": "家族歴",
+        "en": "Family history"
+      },
+      "role": "measured",
+      "x": 160,
+      "y": 50
+    },
+    {
+      "id": "b",
+      "name": {
+        "ja": "生活習慣",
+        "en": "Lifestyle"
+      },
+      "role": "measured",
+      "x": 570,
+      "y": 50
+    },
+    {
+      "id": "k",
+      "name": {
+        "ja": "重症度",
+        "en": "Severity"
+      },
+      "role": "measured",
+      "x": 365,
+      "y": 150
+    },
+    {
+      "id": "x",
+      "name": {
+        "ja": "薬",
+        "en": "Drug"
+      },
+      "role": "exposure",
+      "x": 170,
+      "y": 280
+    },
+    {
+      "id": "y",
+      "name": {
+        "ja": "回復",
+        "en": "Recovery"
+      },
+      "role": "outcome",
+      "x": 540,
+      "y": 410
+    }
+  ],
+  "edges": [
+    {
+      "from": "a",
+      "to": "x",
+      "effect": -0.5
+    },
+    {
+      "from": "a",
+      "to": "k",
+      "effect": 0.48
+    },
+    {
+      "from": "b",
+      "to": "k",
+      "effect": 0.48
+    },
+    {
+      "from": "b",
+      "to": "y",
+      "effect": -0.45
+    },
+    {
+      "from": "k",
+      "to": "x",
+      "effect": 0.4
+    },
+    {
+      "from": "k",
+      "to": "y",
+      "effect": -0.25
+    },
+    {
+      "from": "x",
+      "to": "y",
+      "effect": 0.2
+    }
+  ],
+  "expected": {
+    "minimalSets": [
+      ["a", "k"],
+      ["b", "k"]
+    ]
+  }
+}

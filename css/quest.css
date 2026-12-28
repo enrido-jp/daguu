@@ -1,0 +1,428 @@
+:root {
+  --paper: #f3ead8;
+  --ink: #2a211b;
+  --sub: #6d5d4d;
+  --shu: #a8402c;
+  --line: #cdbb9c;
+  --card: #fbf6ec;
+  --s1: #1f6fae;
+  --s2: #b5502f;
+  --gr: #8d7d69;
+  --grid: rgba(42, 33, 27, 0.12);
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --paper: #1d1915;
+    --ink: #efe5d3;
+    --sub: #b6a690;
+    --shu: #e07a62;
+    --line: #4a3f33;
+    --card: #29231d;
+    --s1: #4b9bdc;
+    --s2: #e0764f;
+    --gr: #94846f;
+    --grid: rgba(239, 229, 211, 0.12);
+  }
+}
+* {
+  box-sizing: border-box;
+}
+body {
+  margin: 0;
+  background: var(--paper);
+  color: var(--ink);
+  font:
+    16px/1.7 "Yu Mincho",
+    "Hiragino Mincho ProN",
+    "Noto Serif JP",
+    serif;
+}
+header,
+main {
+  max-width: 1240px;
+  margin: auto;
+  padding: 10px 16px;
+}
+h1 {
+  font-size: 24px;
+  margin: 0;
+  letter-spacing: 0.1em;
+}
+h1 small {
+  font-size: 14px;
+  color: var(--sub);
+  letter-spacing: 0;
+  margin-left: 8px;
+}
+h2 {
+  font-size: 17px;
+  margin: 0 0 4px;
+}
+h3 {
+  font-size: 15px;
+  margin: 10px 0 2px;
+}
+.lead {
+  margin: 4px 0;
+  color: var(--sub);
+  font-size: 15px;
+}
+a {
+  color: var(--s1);
+}
+.wrap {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 16px;
+  align-items: flex-start;
+}
+.left {
+  flex: 1 1 560px;
+  min-width: 0;
+  max-width: 760px;
+}
+.side {
+  flex: 1 1 380px;
+  min-width: 0;
+}
+@media (min-width: 1040px) {
+  .left {
+    position: sticky;
+    top: 8px;
+  }
+}
+.box {
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  padding: 10px 12px;
+  margin-bottom: 12px;
+}
+.stage {
+  position: relative;
+  padding: 0;
+  overflow: hidden;
+}
+.stage svg {
+  display: block;
+  width: 100%;
+  height: auto;
+  touch-action: manipulation;
+  user-select: none;
+  -webkit-user-select: none;
+}
+.stage canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+.tool .stage svg {
+  touch-action: none;
+}
+.row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  align-items: center;
+  margin: 6px 0;
+}
+button {
+  font: inherit;
+  font-size: 14px;
+  border: 1px solid var(--ink);
+  background: transparent;
+  color: var(--ink);
+  border-radius: 4px;
+  padding: 5px 11px;
+  cursor: pointer;
+  min-height: 34px;
+}
+button.on {
+  background: var(--ink);
+  color: var(--paper);
+}
+button.main {
+  background: var(--shu);
+  border-color: var(--shu);
+  color: #fff;
+  font-size: 16px;
+}
+@media (prefers-color-scheme: dark) {
+  button.main {
+    color: #1d1915;
+  }
+}
+button:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+button.on:disabled {
+  opacity: 0.8;
+}
+button:focus-visible,
+select:focus-visible,
+input:focus-visible,
+textarea:focus-visible {
+  outline: 3px solid var(--s1);
+  outline-offset: 1px;
+}
+select,
+textarea {
+  font: inherit;
+  font-size: 14px;
+  background: var(--card);
+  color: var(--ink);
+  border: 1px solid var(--line);
+  border-radius: 3px;
+  padding: 3px 6px;
+  max-width: 100%;
+}
+textarea {
+  width: 100%;
+  height: 120px;
+}
+.note {
+  font-size: 14px;
+  color: var(--sub);
+  margin: 4px 0;
+}
+label {
+  font-size: 15px;
+}
+.legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 16px;
+  font-size: 13px;
+  color: var(--sub);
+}
+.legend svg {
+  vertical-align: middle;
+  margin-right: 5px;
+}
+.st button {
+  min-height: 44px;
+  margin-right: 4px;
+}
+.step {
+  border-top: 1px solid var(--line);
+  padding-top: 8px;
+  margin-top: 8px;
+}
+ul {
+  margin: 4px 0;
+  padding-left: 20px;
+}
+li {
+  margin: 3px 0;
+}
+.pair {
+  border-top: 1px solid var(--line);
+  padding: 7px 4px;
+}
+.pair.sel {
+  background: var(--grid);
+}
+.pair .nm {
+  flex: 1 1 170px;
+  font-size: 16px;
+  min-width: 0;
+}
+.pair .row {
+  margin: 0;
+}
+.pair button {
+  min-height: 44px;
+  min-width: 52px;
+}
+.pair .rs {
+  font-size: 14px;
+  margin: 4px 0 0;
+  color: var(--sub);
+}
+.pair .rs b {
+  color: var(--ink);
+}
+.con {
+  font-size: 17px;
+  border-left: 5px solid var(--shu);
+  padding: 2px 0 2px 10px;
+  margin: 6px 0;
+}
+.vd {
+  font-size: 18px;
+  font-weight: bold;
+  margin: 2px 0;
+}
+.vd.ok {
+  color: var(--s1);
+}
+.vd.no {
+  color: var(--s2);
+}
+table {
+  border-collapse: collapse;
+  font-size: 15px;
+  margin: 6px 0;
+}
+td,
+th {
+  border: 1px solid var(--line);
+  padding: 3px 9px;
+  text-align: right;
+  font-weight: normal;
+  font-variant-numeric: tabular-nums;
+}
+th {
+  color: var(--sub);
+}
+td:first-child,
+th:first-child {
+  text-align: left;
+}
+.ov {
+  overflow-x: auto;
+}
+.band {
+  fill: var(--grid);
+}
+.bt {
+  font-size: 13px;
+  fill: var(--sub);
+}
+.cand .ln {
+  stroke-dasharray: 2 7;
+  opacity: 0.55;
+}
+.cand .hd {
+  opacity: 0.35;
+}
+.quest .ln {
+  stroke: var(--shu);
+  stroke-width: 3;
+}
+.quest .hd {
+  fill: var(--shu);
+}
+.qm {
+  font: bold 17px sans-serif;
+  fill: var(--shu);
+  text-anchor: middle;
+}
+#sv .e:not(.quest) {
+  cursor: pointer;
+}
+.wr .ln {
+  stroke: var(--s2) !important;
+  stroke-width: 4.5 !important;
+}
+.wr .hd {
+  fill: var(--s2) !important;
+  opacity: 1;
+}
+.mild .ln {
+  stroke: var(--sub) !important;
+  stroke-width: 3.5 !important;
+}
+.over .ln {
+  stroke-dasharray: 9 5 !important;
+  opacity: 1;
+}
+.wl {
+  font-size: 13px;
+  text-anchor: middle;
+  fill: var(--ink);
+  paint-order: stroke;
+  stroke: var(--card);
+  stroke-width: 5px;
+}
+.quiz fieldset {
+  border: 1px solid var(--line);
+  border-radius: 4px;
+  margin: 8px 0;
+  padding: 6px 10px;
+}
+.quiz label {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+  min-height: 44px;
+}
+.quiz svg {
+  display: block;
+  width: 100%;
+  max-width: 380px;
+  height: auto;
+}
+.ax {
+  stroke: var(--gr);
+  stroke-width: 1;
+}
+.tru {
+  fill: var(--shu);
+}
+.raw {
+  fill: var(--sub);
+}
+.adj {
+  fill: var(--s1);
+}
+#ch text {
+  font-size: 14px;
+  fill: var(--ink);
+}
+.fin .quest .ln {
+  stroke: var(--s1);
+}
+.fin .quest .hd {
+  fill: var(--s1);
+}
+@media (max-width: 700px) {
+  .wrap {
+    gap: 0;
+  }
+  .left {
+    display: contents;
+  }
+  .left > .box {
+    flex: 1 1 100%;
+    min-width: 0;
+  }
+  .stage {
+    position: sticky;
+    top: 0;
+    z-index: 2;
+  }
+  .fin .stage {
+    position: relative;
+  }
+  #sv {
+    max-height: 46vh;
+  }
+  .pair .nm {
+    flex-basis: 100%;
+  }
+}
+[hidden] {
+  display: none !important;
+}
+.mouth {
+  fill: var(--card);
+  stroke: var(--sub);
+  stroke-width: 2;
+}
+.peg {
+  fill: var(--gr);
+  stroke: var(--sub);
+}
+.whys {
+  display: grid;
+  gap: 6px;
+}
+.whys button {
+  text-align: left;
+  height: auto;
+  white-space: normal;
+}

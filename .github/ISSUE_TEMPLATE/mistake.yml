@@ -1,0 +1,17 @@
+name: Mistake or unclear text / 誤り・分かりにくい所
+description: Something is wrong, or hard to understand.
+labels: [mistake]
+body:
+  - type: input
+    id: where
+    attributes:
+      label: Page and place / ページと場所
+    validations:
+      required: true
+  - type: textarea
+    id: what
+    attributes:
+      label: What it says, and what it should say / 今の表示と、正しいと思う内容
+      description: Add a reference if you have one. 出典があれば書いてください。
+    validations:
+      required: true

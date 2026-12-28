@@ -1,0 +1,20 @@
+{
+  "name": "daguu",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Draw a causal diagram, let people flow through it, and see what your answer rests on.",
+  "license": "MIT",
+  "author": "enrido (https://enrido.jp)",
+  "scripts": {
+    "build": "node scripts/problems.mjs && node i18n/build.mjs",
+    "format": "prettier --write \"src/*.js\" \"src/pages/*.js\" \"test/*.{js,mjs}\" \"studies/*.{js,mjs}\" \"scripts/*.mjs\" \"i18n/*.mjs\" \"css/*.css\"",
+    "check": "node scripts/problems.mjs --check && node i18n/build.mjs check && prettier --check \"src/*.js\" \"src/pages/*.js\" \"test/*.{js,mjs}\" \"studies/*.{js,mjs}\" \"scripts/*.mjs\" \"i18n/*.mjs\" \"css/*.css\"",
+    "test": "node test/run.mjs",
+    "test:browser": "node test/browser.mjs"
+  },
+  "devDependencies": {
+    "acorn": "8.19.2",
+    "playwright": "^1.50.0",
+    "prettier": "3.10.3"
+  }
+}

@@ -1,0 +1,112 @@
+{
+  "format": 1,
+  "kind": "read",
+  "author": "円理堂 (enrido)",
+  "license": "CC-BY-4.0",
+  "fictional": true,
+  "sources": [],
+  "title": {
+    "ja": "途中の変数にも裏がある",
+    "en": "A step on the way has a back door too"
+  },
+  "hint": {
+    "ja": "途中の変数を合わせると、効き目が消えるだけでなく、別の道も開きます。",
+    "en": "Adjusting for a step on the way not only hides the effect but also opens another path."
+  },
+  "explanation": {
+    "ja": "炎症の低下は途中の変数で、しかも薬と体質の矢印がぶつかる合流点です。合わせると二重に間違えます。重症度だけで足ります。",
+    "en": "\"Less inflammation\" is a step on the way, and also a collider where the arrows from the drug and constitution meet. Adjusting for it is a double mistake. Severity alone is enough."
+  },
+  "nodes": [
+    {
+      "id": "c",
+      "name": {
+        "ja": "重症度",
+        "en": "Severity"
+      },
+      "role": "measured",
+      "x": 210,
+      "y": 55
+    },
+    {
+      "id": "g",
+      "name": {
+        "ja": "体質",
+        "en": "Constitution"
+      },
+      "role": "measured",
+      "x": 580,
+      "y": 160
+    },
+    {
+      "id": "x",
+      "name": {
+        "ja": "薬",
+        "en": "Drug"
+      },
+      "role": "exposure",
+      "x": 150,
+      "y": 200
+    },
+    {
+      "id": "m",
+      "name": {
+        "ja": "炎症の低下",
+        "en": "Less inflammation"
+      },
+      "role": "measured",
+      "x": 280,
+      "y": 310
+    },
+    {
+      "id": "y",
+      "name": {
+        "ja": "回復",
+        "en": "Recovery"
+      },
+      "role": "outcome",
+      "x": 500,
+      "y": 420
+    }
+  ],
+  "edges": [
+    {
+      "from": "c",
+      "to": "x",
+      "effect": 0.5
+    },
+    {
+      "from": "c",
+      "to": "m",
+      "effect": -0.25
+    },
+    {
+      "from": "c",
+      "to": "y",
+      "effect": -0.35
+    },
+    {
+      "from": "x",
+      "to": "m",
+      "effect": 0.4
+    },
+    {
+      "from": "g",
+      "to": "m",
+      "effect": 0.3
+    },
+    {
+      "from": "g",
+      "to": "y",
+      "effect": 0.3
+    },
+    {
+      "from": "m",
+      "to": "y",
+      "effect": 0.3
+    }
+  ],
+  "expected": {
+    "minimalSets": [["c"]]
+  }
+}

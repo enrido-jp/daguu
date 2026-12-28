@@ -1,0 +1,94 @@
+:root {
+  --paper: #f3ead8;
+  --ink: #2a211b;
+  --sub: #6d5d4d;
+  --shu: #a8402c;
+  --line: #cdbb9c;
+  --card: #fbf6ec;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --paper: #1d1915;
+    --ink: #efe5d3;
+    --sub: #b6a690;
+    --shu: #e07a62;
+    --line: #4a3f33;
+    --card: #29231d;
+  }
+}
+* {
+  box-sizing: border-box;
+}
+body {
+  margin: 0;
+  background: var(--paper);
+  color: var(--ink);
+  font:
+    16px/1.7 "Segoe UI",
+    system-ui,
+    "Yu Gothic UI",
+    sans-serif;
+}
+header,
+main {
+  max-width: 1000px;
+  margin: auto;
+  padding: 12px 16px;
+}
+h1 {
+  font-size: 30px;
+  margin: 8px 0 0;
+}
+h2 {
+  font-size: 19px;
+  margin: 0;
+}
+small,
+h2 span {
+  font-size: 15px;
+  color: var(--sub);
+  font-weight: normal;
+}
+.lead {
+  margin: 4px 0;
+}
+ul {
+  list-style: none;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 400px), 1fr));
+  gap: 14px;
+}
+li {
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  padding: 12px 16px;
+  display: flex;
+  flex-direction: column;
+}
+li p {
+  margin: 6px 0;
+}
+.go {
+  margin-top: auto !important;
+  padding-top: 6px;
+}
+.go a {
+  display: inline-block;
+  min-height: 44px;
+  padding: 8px 18px;
+  margin-right: 6px;
+  border: 1px solid var(--shu);
+  border-radius: 4px;
+  color: var(--shu);
+  text-decoration: none;
+  font-weight: bold;
+}
+.note {
+  color: var(--sub);
+  font-size: 14px;
+}
+a {
+  color: var(--shu);
+}

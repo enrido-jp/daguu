@@ -1,0 +1,9 @@
+pages/board.js|合わせた	adjusted
+pages/board.js|あり	Yes
+pages/board.js|なし	No
+pages/board.js|{1}あり	{1}: yes
+pages/board.js|{1}なし	{1}: no
+pages/board.js|論文の例「{1}」	Example from a paper: "{1}"
+pages/scales.js|あり	Yes
+pages/scales.js|なし	No
+pages/scales.js|「{1}」を{2} {3}増やしたときの「{4}」の変化{5}	Change in "{4}" when "{1}" goes up by {2} {3} {5}

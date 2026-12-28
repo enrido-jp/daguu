@@ -1,0 +1,159 @@
+{
+  "format": 1,
+  "kind": "infer",
+  "author": "円理堂 (enrido)",
+  "license": "CC-BY-4.0",
+  "fictional": true,
+  "sources": [],
+  "title": {
+    "ja": "吸入薬と発作",
+    "en": "An inhaler and attacks"
+  },
+  "question": {
+    "ja": "この吸入薬は、発作を減らすか",
+    "en": "Does this inhaler prevent attacks?"
+  },
+  "explanation": {
+    "ja": "高齢は、薬と発作の両方に効く交絡なので、調整します。フレイルは高齢の人に多く、発作にも効きますが、測れていません。それでも、高齢を調整すれば、フレイルから薬へつながる道は閉じます。同じ年代の中では、フレイルが薬の決まり方に関係しないからです。「フレイル → 吸入薬」を消せるのは、記録を調べたからではなく、薬の決まり方を知っているからです。追加の受診は、薬とフレイルの両方から矢印が入る所(合流点)です。これも調整すると、止まっていた道が開き、薬が実際より良く見えます。",
+    "en": "Older age affects both treatment and attacks (a confounder), so adjust for it. Frailty is more common in older people and also affects attacks, but it is unmeasured. Even so, adjusting for age closes the path from frailty to the inhaler, because within an age group frailty plays no part in who gets it. You can erase \"Frailty → Inhaler\" not because of the records but because you know how treatment was assigned. Extra visits is a collider: arrows enter from both the inhaler and frailty. Adjusting for it too opens a blocked path and makes the inhaler look better than it is."
+  },
+  "clues": [
+    {
+      "ja": "フレイル(加齢などで心身の予備の力が落ちた状態)は、高齢の人に多く見られますが、記録に残っていません。",
+      "en": "Frailty (reduced physical and mental reserve) is more common in older people, but it is not in the records."
+    },
+    {
+      "ja": "新しい吸入薬を採用したのは、午前の外来だけです。高齢の人は午前に来ることが多く、同じ年代の中では、フレイルかどうかと来る時間に関係はありませんでした。",
+      "en": "Only the morning clinic adopted the new inhaler. Older people tend to come in the morning; within the same age group, frailty had nothing to do with when people came."
+    },
+    {
+      "ja": "吸入薬を始めた人は、使い方の練習で受診が増えます。フレイルの人も、よく受診します。",
+      "en": "People who start the inhaler make extra visits to practise using it. Frail people also visit often."
+    }
+  ],
+  "lookups": 3,
+  "stages": [
+    {
+      "ja": "もとから",
+      "en": "From the start"
+    },
+    {
+      "ja": "薬の前",
+      "en": "Before treatment"
+    },
+    {
+      "ja": "薬",
+      "en": "Treatment"
+    },
+    {
+      "ja": "薬のあと",
+      "en": "After treatment"
+    },
+    {
+      "ja": "結果",
+      "en": "Outcome"
+    }
+  ],
+  "nodes": [
+    {
+      "id": "w",
+      "name": {
+        "ja": "高齢",
+        "en": "Older age"
+      },
+      "role": "measured",
+      "x": 290,
+      "y": 50,
+      "stage": 0,
+      "base": 0.5
+    },
+    {
+      "id": "u",
+      "name": {
+        "ja": "フレイル",
+        "en": "Frailty"
+      },
+      "role": "unmeasured",
+      "x": 520,
+      "y": 130,
+      "stage": 1,
+      "base": 0.25
+    },
+    {
+      "id": "x",
+      "name": {
+        "ja": "吸入薬",
+        "en": "Inhaler"
+      },
+      "role": "exposure",
+      "x": 200,
+      "y": 225,
+      "stage": 2,
+      "base": 0.2
+    },
+    {
+      "id": "z",
+      "name": {
+        "ja": "追加の受診",
+        "en": "Extra visits"
+      },
+      "role": "measured",
+      "x": 390,
+      "y": 325,
+      "stage": 3,
+      "base": 0.1
+    },
+    {
+      "id": "y",
+      "name": {
+        "ja": "発作",
+        "en": "Attack"
+      },
+      "role": "outcome",
+      "x": 390,
+      "y": 430,
+      "stage": 4,
+      "base": 0.2
+    }
+  ],
+  "edges": [
+    {
+      "from": "w",
+      "to": "u",
+      "effect": 0.3
+    },
+    {
+      "from": "w",
+      "to": "x",
+      "effect": 0.5
+    },
+    {
+      "from": "w",
+      "to": "y",
+      "effect": 0.25
+    },
+    {
+      "from": "x",
+      "to": "z",
+      "effect": 0.4
+    },
+    {
+      "from": "u",
+      "to": "z",
+      "effect": 0.45
+    },
+    {
+      "from": "u",
+      "to": "y",
+      "effect": 0.45
+    },
+    {
+      "from": "x",
+      "to": "y",
+      "effect": -0.15
+    }
+  ],
+  "expected": {
+    "minimalSets": [["w"]]
+  }
+}

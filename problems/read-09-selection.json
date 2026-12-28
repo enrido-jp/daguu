@@ -1,0 +1,87 @@
+{
+  "format": 1,
+  "kind": "read",
+  "author": "円理堂 (enrido)",
+  "license": "CC-BY-4.0",
+  "fictional": true,
+  "sources": [],
+  "title": {
+    "ja": "記録に残った人だけ",
+    "en": "Only those who stayed in the records"
+  },
+  "hint": {
+    "ja": "四角で囲まれた変数は、初めから条件づけられています。",
+    "en": "A boxed variable is conditioned on from the start."
+  },
+  "explanation": {
+    "ja": "通院を続けた人だけが記録に残ります(選択バイアス)。薬で通院をやめやすいので、薬を使って残った人は体力のある人に偏ります。体力で合わせると、開いた道が閉じます。",
+    "en": "Only people who kept visiting stay in the records (selection bias). The drug makes people stop visiting, so those who used the drug and stayed are mostly fit people. Adjusting for fitness closes the opened path."
+  },
+  "nodes": [
+    {
+      "id": "w",
+      "name": {
+        "ja": "体力",
+        "en": "Fitness"
+      },
+      "role": "measured",
+      "x": 520,
+      "y": 70
+    },
+    {
+      "id": "x",
+      "name": {
+        "ja": "薬",
+        "en": "Drug"
+      },
+      "role": "exposure",
+      "x": 180,
+      "y": 110
+    },
+    {
+      "id": "s",
+      "name": {
+        "ja": "通院を続けた",
+        "en": "Kept visiting"
+      },
+      "role": "selection",
+      "x": 350,
+      "y": 230
+    },
+    {
+      "id": "y",
+      "name": {
+        "ja": "回復",
+        "en": "Recovery"
+      },
+      "role": "outcome",
+      "x": 500,
+      "y": 400
+    }
+  ],
+  "edges": [
+    {
+      "from": "x",
+      "to": "s",
+      "effect": -0.5
+    },
+    {
+      "from": "w",
+      "to": "s",
+      "effect": 0.45
+    },
+    {
+      "from": "w",
+      "to": "y",
+      "effect": 0.6
+    },
+    {
+      "from": "x",
+      "to": "y",
+      "effect": 0.15
+    }
+  ],
+  "expected": {
+    "minimalSets": [["w"]]
+  }
+}

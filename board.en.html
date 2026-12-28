@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>DAGUU: the clockwork DAG</title>
+<link rel="stylesheet" href="css/board.css">
+</head>
+<body>
+<header>
+<h1>DAGUU<small>The mechanical DAG</small></h1>
+<p class="lead">A DAG (directed acyclic graph: a diagram with arrows from causes to effects) built from wooden and bamboo mechanisms. Variables are parts, arrows are bamboo chutes. Adjusting puts up a gate in the chute, and a box where arrows collide tips and leaks. Think about where to put gates to bring out the drug's true effect. </p>
+<div class="row tabs"><button id="tabG">Solve problems</button><button id="tabT">Draw freely</button><a href="scales.en.html">To the DAG with scales (continuous variables)</a></div>
+</header>
+<main class="wrap" id="main">
+<div class="left">
+  <div class="box row" id="tbar" hidden style="padding:6px 12px"></div>
+  <div class="box stage"><svg id="sv" role="group" aria-label="DAG diagram"></svg><canvas id="cv" aria-hidden="true"></canvas></div>
+  <div class="box jp" id="jp" hidden></div>
+  <div class="box legend" id="lg"></div>
+</div>
+<div class="side" id="side"></div>
+</main>
+<footer class="refs" id="refs"></footer>
+<script src="src/lang.js"></script>
+<script src="src/problems.js"></script><script src="src/en/dagsim.js"></script><script src="src/en/daggim.js"></script><script src="src/en/figjump.js"></script><script src="src/en/refs.js"></script>
+<script src="src/en/pages/board.js"></script>
+</body>
+</html>

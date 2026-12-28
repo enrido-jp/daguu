@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>打偶 目盛りのDAG</title>
+<link rel="stylesheet" href="css/scales.css">
+</head>
+<body>
+<header>
+<h1>打偶<small>DAGUU 目盛りのDAG(連続変数)</small></h1>
+<p class="lead">年齢・薬の量・血圧のように、目盛りで測る変数(連続変数)のDAGです。変数は釘の板で、玉は釘に当たって左右に散り、下の棚に落ちます。矢印は紐で、前の板で玉が落ちた位置に応じて、次の板の漏斗を引きます。どの変数の棚を、いくつに仕切れば、薬の本当の働きが見えるかを考えます。第9問からは、結果が「副作用のあり・なし」になります。棚の中央に分かれ目の板が立ち、右に落ちた玉が「あり」です。第15問からは、人によって薬の効き方が違います(交互作用)。紐の途中の滑車の大きさが、ほかの板の落ち方で変わります。</p>
+<div class="row"><a href="board.html">あり・なしの変数で考える版へ</a></div>
+</header>
+<main class="wrap">
+<div class="left">
+  <div class="box stage"><svg id="sv" role="group" aria-label="DAGの図"></svg><canvas id="cv" aria-hidden="true"></canvas></div>
+  <div class="box" id="scb"></div>
+  <div class="box jp" id="jp" hidden></div>
+  <div class="box legend" id="lg"></div>
+</div>
+<div class="side" id="side"></div>
+</main>
+<footer class="refs" id="refs"></footer>
+<script src="src/lang.js"></script>
+<script src="src/problems.js"></script><script src="src/dagsim.js"></script><script src="src/dagcont.js"></script><script src="src/figjump.js"></script><script src="src/refs.js"></script>
+<script src="src/pages/scales.js"></script>
+</body>
+</html>

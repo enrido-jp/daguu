@@ -1,0 +1,102 @@
+{
+  "format": 1,
+  "kind": "read",
+  "author": "円理堂 (enrido)",
+  "license": "CC-BY-4.0",
+  "fictional": true,
+  "sources": [],
+  "title": {
+    "ja": "Mの字の罠",
+    "en": "The M-shaped trap"
+  },
+  "hint": {
+    "ja": "薬より前の変数でも、合わせると悪くなることがあります。",
+    "en": "Even a variable that comes before the drug can make things worse when you adjust for it."
+  },
+  "explanation": {
+    "ja": "受診回数は、薬より前にある変数ですが、2つの矢印がぶつかる合流点です。合わせると、閉じていた道が開きます(Mバイアス)。「薬より前なら何でも合わせる」は安全ではありません。",
+    "en": "\"Clinic visits\" comes before the drug, but it is a collider where two arrows meet. Adjusting for it opens a path that was closed (M-bias). \"Adjust for anything that comes before the drug\" is not safe."
+  },
+  "nodes": [
+    {
+      "id": "a",
+      "name": {
+        "ja": "家族歴",
+        "en": "Family history"
+      },
+      "role": "unmeasured",
+      "x": 170,
+      "y": 50
+    },
+    {
+      "id": "b",
+      "name": {
+        "ja": "生活習慣",
+        "en": "Lifestyle"
+      },
+      "role": "unmeasured",
+      "x": 560,
+      "y": 50
+    },
+    {
+      "id": "k",
+      "name": {
+        "ja": "受診回数",
+        "en": "Clinic visits"
+      },
+      "role": "measured",
+      "x": 365,
+      "y": 150
+    },
+    {
+      "id": "x",
+      "name": {
+        "ja": "薬",
+        "en": "Drug"
+      },
+      "role": "exposure",
+      "x": 170,
+      "y": 270
+    },
+    {
+      "id": "y",
+      "name": {
+        "ja": "回復",
+        "en": "Recovery"
+      },
+      "role": "outcome",
+      "x": 540,
+      "y": 400
+    }
+  ],
+  "edges": [
+    {
+      "from": "a",
+      "to": "x",
+      "effect": 0.6
+    },
+    {
+      "from": "a",
+      "to": "k",
+      "effect": 0.45
+    },
+    {
+      "from": "b",
+      "to": "k",
+      "effect": 0.45
+    },
+    {
+      "from": "b",
+      "to": "y",
+      "effect": 0.6
+    },
+    {
+      "from": "x",
+      "to": "y",
+      "effect": 0.2
+    }
+  ],
+  "expected": {
+    "minimalSets": [[]]
+  }
+}

@@ -1,0 +1,72 @@
+{
+  "format": 1,
+  "kind": "read",
+  "author": "円理堂 (enrido)",
+  "license": "CC-BY-4.0",
+  "fictional": true,
+  "sources": [],
+  "title": {
+    "ja": "二つの矢印がぶつかる所",
+    "en": "Where two arrows collide"
+  },
+  "hint": {
+    "ja": "矢印が2本入ってくる変数(合流点)の道は、初めから閉じています。",
+    "en": "A path through a variable that two arrows enter (a collider) is closed from the start."
+  },
+  "explanation": {
+    "ja": "再受診には、薬と回復の両方から矢印が入ります(合流点、コライダー)。何もしなければ閉じている道が、合わせると開きます。ここでは何も合わせないのが正解です。",
+    "en": "Arrows enter \"Revisit\" from both the drug and recovery (a collider). The path is closed if you do nothing and opens if you adjust. Here the right answer is to adjust for nothing."
+  },
+  "nodes": [
+    {
+      "id": "x",
+      "name": {
+        "ja": "薬",
+        "en": "Drug"
+      },
+      "role": "exposure",
+      "x": 210,
+      "y": 110
+    },
+    {
+      "id": "y",
+      "name": {
+        "ja": "回復",
+        "en": "Recovery"
+      },
+      "role": "outcome",
+      "x": 480,
+      "y": 270
+    },
+    {
+      "id": "k",
+      "name": {
+        "ja": "再受診",
+        "en": "Revisit"
+      },
+      "role": "measured",
+      "x": 260,
+      "y": 410
+    }
+  ],
+  "edges": [
+    {
+      "from": "x",
+      "to": "y",
+      "effect": 0.3
+    },
+    {
+      "from": "x",
+      "to": "k",
+      "effect": 0.45
+    },
+    {
+      "from": "y",
+      "to": "k",
+      "effect": -0.45
+    }
+  ],
+  "expected": {
+    "minimalSets": [[]]
+  }
+}

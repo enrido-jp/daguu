@@ -1,0 +1,17 @@
+cff-version: 1.2.0
+message: "If you use DAGUU in teaching or research, please cite it as below."
+title: "DAGUU: causal diagrams you can play with"
+type: software
+version: 0.1.0
+authors:
+  - name: "円理堂 (enrido)"
+    alias: "enrido"
+    website: "https://enrido.jp"
+repository-code: "https://github.com/enrido-jp/daguu"
+license: MIT
+keywords:
+  - causal inference
+  - directed acyclic graph
+  - epidemiology
+  - pharmacoepidemiology
+  - education

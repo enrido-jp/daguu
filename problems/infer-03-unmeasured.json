@@ -1,0 +1,158 @@
+{
+  "format": 1,
+  "kind": "infer",
+  "author": "円理堂 (enrido)",
+  "license": "CC-BY-4.0",
+  "fictional": true,
+  "sources": [],
+  "title": {
+    "ja": "広域抗菌薬と肺炎の回復",
+    "en": "Broad-spectrum antibiotics and recovery from pneumonia"
+  },
+  "question": {
+    "ja": "肺炎の初期治療で、広域抗菌薬は、狭域抗菌薬より1週間での回復を増やすか",
+    "en": "In the initial treatment of pneumonia, does a broad-spectrum antibiotic improve one-week recovery compared with a narrow-spectrum one?"
+  },
+  "explanation": {
+    "ja": "全身状態の悪い人ほど広域抗菌薬が選ばれ、全身状態の悪い人ほど治りにくいので、広域抗菌薬は実際より悪く見えます(適応による交絡)。全身状態は記録にないため、調整することができません。CRPを調整すると少し近づきますが、偏りは残ります。取り決めのとおりCRPだけで薬を決めていたなら、CRPを調整すれば答えが出ました。",
+    "en": "Patients in poor general condition get the broad-spectrum drug more often and recover less often, so it looks worse than it is (confounding by indication). General condition is not recorded, so you cannot adjust for it. Adjusting for CRP helps a little, but bias remains. If doctors had followed the agreement and used only CRP, adjusting for it would have given the answer."
+  },
+  "clues": [
+    {
+      "ja": "対象は、肺炎で入院した人です。広域抗菌薬(効く菌の範囲が広い抗菌薬)を使わなかった人は、全員が狭域抗菌薬(範囲が狭い抗菌薬)を使いました。",
+      "en": "The patients were admitted with pneumonia. Everyone who did not get the broad-spectrum antibiotic got a narrow-spectrum one."
+    },
+    {
+      "ja": "入院したときの全身状態は、記録に残っていません。",
+      "en": "General condition on admission is not in the records."
+    },
+    {
+      "ja": "この病院では、流行で肺炎の入院が増えているため、一時的な措置として「CRP(炎症の強さを表す検査値)が高い人には、はじめから広域抗菌薬を使う」と取り決めています(作りものの設定です)。",
+      "en": "Because an outbreak has increased pneumonia admissions, this hospital has agreed on a temporary measure: \"If CRP, a marker of inflammation, is high, start with a broad-spectrum antibiotic.\" (This setting is fictional.)"
+    },
+    {
+      "ja": "医師の話:「取り決めはありますが、ぐったりしている人には、CRPが低くても広域抗菌薬を使います」",
+      "en": "A doctor says: \"We have the agreement, but if someone looks exhausted I use the broad-spectrum drug even when CRP is low.\""
+    }
+  ],
+  "lookups": 3,
+  "stages": [
+    {
+      "ja": "もとから",
+      "en": "From the start"
+    },
+    {
+      "ja": "入院のとき",
+      "en": "On admission"
+    },
+    {
+      "ja": "検査",
+      "en": "Lab test"
+    },
+    {
+      "ja": "薬",
+      "en": "Treatment"
+    },
+    {
+      "ja": "結果",
+      "en": "Outcome"
+    }
+  ],
+  "nodes": [
+    {
+      "id": "a",
+      "name": {
+        "ja": "高齢",
+        "en": "Older age"
+      },
+      "role": "measured",
+      "x": 520,
+      "y": 50,
+      "stage": 0,
+      "base": 0.5
+    },
+    {
+      "id": "u",
+      "name": {
+        "ja": "全身状態の不良",
+        "en": "Poor general condition"
+      },
+      "role": "unmeasured",
+      "x": 190,
+      "y": 130,
+      "stage": 1,
+      "base": 0.45
+    },
+    {
+      "id": "l",
+      "name": {
+        "ja": "CRPが高い",
+        "en": "High CRP"
+      },
+      "role": "measured",
+      "x": 400,
+      "y": 215,
+      "stage": 2,
+      "base": 0.2
+    },
+    {
+      "id": "x",
+      "name": {
+        "ja": "広域抗菌薬",
+        "en": "Broad-spectrum antibiotic"
+      },
+      "role": "exposure",
+      "x": 230,
+      "y": 325,
+      "stage": 3,
+      "base": 0.1
+    },
+    {
+      "id": "y",
+      "name": {
+        "ja": "回復",
+        "en": "Recovery"
+      },
+      "role": "outcome",
+      "x": 440,
+      "y": 430,
+      "stage": 4,
+      "base": 0.7
+    }
+  ],
+  "edges": [
+    {
+      "from": "u",
+      "to": "l",
+      "effect": 0.5
+    },
+    {
+      "from": "u",
+      "to": "x",
+      "effect": 0.4
+    },
+    {
+      "from": "l",
+      "to": "x",
+      "effect": 0.35
+    },
+    {
+      "from": "u",
+      "to": "y",
+      "effect": -0.45
+    },
+    {
+      "from": "a",
+      "to": "y",
+      "effect": -0.15
+    },
+    {
+      "from": "x",
+      "to": "y",
+      "effect": 0.2
+    }
+  ],
+  "expected": {
+    "minimalSets": []
+  }
+}

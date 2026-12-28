@@ -1,0 +1,35 @@
+name: New problem / 問題の投稿
+description: Share a causal diagram problem from your field. 日本語でもかまいません。
+labels: [problem]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Please do not post patient data, unpublished plans, or figures copied from papers.
+        患者のデータ、未発表の計画、論文から写した図は載せないでください。
+  - type: textarea
+    id: story
+    attributes:
+      label: The story and the lesson / 話の内容と、学んでほしいこと
+    validations:
+      required: true
+  - type: textarea
+    id: diagram
+    attributes:
+      label: Variables and arrows / 変数と矢印
+      description: A JSON file (docs/problem-format.md), DAGitty code, or plain words such as "age -> drug". JSON・DAGittyの文・ふつうの文のどれでもかまいません。
+    validations:
+      required: true
+  - type: input
+    id: author
+    attributes:
+      label: Name to show with the problem / 問題と一緒に表示する名前
+    validations:
+      required: true
+  - type: checkboxes
+    id: agree
+    attributes:
+      label: Licence / 利用の条件
+      options:
+        - label: I wrote this myself and share it under CC BY 4.0. / 自分で書いたもので、CC BY 4.0 で公開します。
+          required: true

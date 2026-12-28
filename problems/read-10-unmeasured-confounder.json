@@ -1,0 +1,102 @@
+{
+  "format": 1,
+  "kind": "read",
+  "author": "円理堂 (enrido)",
+  "license": "CC-BY-4.0",
+  "fictional": true,
+  "sources": [],
+  "title": {
+    "ja": "合わせるだけでは消せない",
+    "en": "Adjustment alone cannot remove it"
+  },
+  "hint": {
+    "ja": "測った変数だけで、裏の道を全部閉じられるか確かめてください。",
+    "en": "Check whether the measured variables alone can close every back-door path."
+  },
+  "explanation": {
+    "ja": "医師の見立て(重そうだという印象)が薬と回復の両方に効き、記録には残っていません。測った変数をどう選んでも、この裏の道は閉じません。くじで配る(無作為化)と、薬に入る矢印そのものが消えます。",
+    "en": "The doctor's hunch (an impression that the patient looks severe) affects both the drug and recovery, and it is not in the records. No choice of measured variables closes this back-door path. Giving the drug by lottery (randomization) removes the arrow into the drug itself."
+  },
+  "nodes": [
+    {
+      "id": "u",
+      "name": {
+        "ja": "医師の見立て",
+        "en": "Doctor's hunch"
+      },
+      "role": "unmeasured",
+      "x": 390,
+      "y": 50
+    },
+    {
+      "id": "a",
+      "name": {
+        "ja": "年齢",
+        "en": "Age"
+      },
+      "role": "measured",
+      "x": 580,
+      "y": 150
+    },
+    {
+      "id": "x",
+      "name": {
+        "ja": "薬",
+        "en": "Drug"
+      },
+      "role": "exposure",
+      "x": 180,
+      "y": 220
+    },
+    {
+      "id": "m",
+      "name": {
+        "ja": "検査値の改善",
+        "en": "Better lab"
+      },
+      "role": "measured",
+      "x": 230,
+      "y": 340
+    },
+    {
+      "id": "y",
+      "name": {
+        "ja": "回復",
+        "en": "Recovery"
+      },
+      "role": "outcome",
+      "x": 510,
+      "y": 410
+    }
+  ],
+  "edges": [
+    {
+      "from": "u",
+      "to": "x",
+      "effect": 0.55
+    },
+    {
+      "from": "u",
+      "to": "y",
+      "effect": -0.35
+    },
+    {
+      "from": "a",
+      "to": "y",
+      "effect": -0.2
+    },
+    {
+      "from": "x",
+      "to": "m",
+      "effect": 0.5
+    },
+    {
+      "from": "m",
+      "to": "y",
+      "effect": 0.35
+    }
+  ],
+  "expected": {
+    "minimalSets": []
+  }
+}

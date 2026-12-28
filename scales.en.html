@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>DAGUU: DAG with scales</title>
+<link rel="stylesheet" href="css/scales.css">
+</head>
+<body>
+<header>
+<h1>DAGUU<small>The DAG with scales (continuous variables)</small></h1>
+<p class="lead">A DAG of variables measured on a scale (continuous variables) such as age, dose and blood pressure. Each variable is a pin board: balls hit the pins, scatter left and right, and drop onto the shelf below. Arrows are cords: where the ball landed on one board pulls the funnel of the next. Think about which variable's shelf to divide, and into how many bins, to see the drug's true effect. From problem 9 the outcome is "side effect, yes or no": a divider stands in the middle of the shelf and balls to its right are "yes". From problem 15 the drug works differently from person to person (interaction): the size of a pulley on the cord changes with where the ball landed on another board. </p>
+<div class="row"><a href="board.en.html">To the version with yes/no variables</a></div>
+</header>
+<main class="wrap">
+<div class="left">
+  <div class="box stage"><svg id="sv" role="group" aria-label="DAG diagram"></svg><canvas id="cv" aria-hidden="true"></canvas></div>
+  <div class="box" id="scb"></div>
+  <div class="box jp" id="jp" hidden></div>
+  <div class="box legend" id="lg"></div>
+</div>
+<div class="side" id="side"></div>
+</main>
+<footer class="refs" id="refs"></footer>
+<script src="src/lang.js"></script>
+<script src="src/problems.js"></script><script src="src/en/dagsim.js"></script><script src="src/en/dagcont.js"></script><script src="src/en/figjump.js"></script><script src="src/en/refs.js"></script>
+<script src="src/en/pages/scales.js"></script>
+</body>
+</html>

@@ -1,0 +1,87 @@
+{
+  "format": 1,
+  "kind": "read",
+  "author": "円理堂 (enrido)",
+  "license": "CC-BY-4.0",
+  "fictional": true,
+  "sources": [],
+  "title": {
+    "ja": "測れないものの手前で止める",
+    "en": "Stop it before the unmeasured"
+  },
+  "hint": {
+    "ja": "測れない変数は選べません。同じ道の上の、別の変数を探してください。",
+    "en": "An unmeasured variable cannot be chosen. Look for another variable on the same path."
+  },
+  "explanation": {
+    "ja": "フレイルは測れませんが、医師は検査値を見て薬を選んでいます。検査値で合わせれば、測れない変数から来る裏の道も閉じます。",
+    "en": "Frailty cannot be measured, but doctors choose the drug by looking at the lab value. Adjusting for the lab value also closes the back-door path that comes from the unmeasured variable."
+  },
+  "nodes": [
+    {
+      "id": "u",
+      "name": {
+        "ja": "フレイル",
+        "en": "Frailty"
+      },
+      "role": "unmeasured",
+      "x": 420,
+      "y": 45
+    },
+    {
+      "id": "s",
+      "name": {
+        "ja": "検査値の異常",
+        "en": "Abnormal lab"
+      },
+      "role": "measured",
+      "x": 210,
+      "y": 140
+    },
+    {
+      "id": "x",
+      "name": {
+        "ja": "薬",
+        "en": "Drug"
+      },
+      "role": "exposure",
+      "x": 170,
+      "y": 290
+    },
+    {
+      "id": "y",
+      "name": {
+        "ja": "回復",
+        "en": "Recovery"
+      },
+      "role": "outcome",
+      "x": 500,
+      "y": 400
+    }
+  ],
+  "edges": [
+    {
+      "from": "u",
+      "to": "s",
+      "effect": 0.7
+    },
+    {
+      "from": "s",
+      "to": "x",
+      "effect": 0.6
+    },
+    {
+      "from": "u",
+      "to": "y",
+      "effect": -0.6
+    },
+    {
+      "from": "x",
+      "to": "y",
+      "effect": 0.2
+    }
+  ],
+  "expected": {
+    "minimalSets": [["s"]]
+  }
+}

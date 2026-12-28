@@ -1,0 +1,157 @@
+{
+  "format": 1,
+  "kind": "read",
+  "author": "円理堂 (enrido)",
+  "license": "CC-BY-4.0",
+  "fictional": true,
+  "sources": [],
+  "title": {
+    "ja": "総仕上げ",
+    "en": "Putting it all together"
+  },
+  "hint": {
+    "ja": "結果に届く裏の道だけを追ってください。保険や方針から、結果へ行く道はありますか。",
+    "en": "Follow only the back-door paths that reach the outcome. Is there any path from insurance or policy to the outcome?"
+  },
+  "explanation": {
+    "ja": "結果に届く裏の道は、すべて腎機能を通ります。保険の種類と主治医の方針は、薬にしか届きません。検査の回数は合流点、血圧の低下は途中の変数です。合わせるのは腎機能だけです。",
+    "en": "Every back-door path that reaches the outcome goes through kidney function. Insurance type and the doctor's policy reach only the drug. Number of tests is a collider, and lower blood pressure is a step on the way. Adjust for kidney function only."
+  },
+  "nodes": [
+    {
+      "id": "a",
+      "name": {
+        "ja": "年齢",
+        "en": "Age"
+      },
+      "role": "measured",
+      "x": 330,
+      "y": 40
+    },
+    {
+      "id": "i",
+      "name": {
+        "ja": "保険の種類",
+        "en": "Insurance type"
+      },
+      "role": "measured",
+      "x": 90,
+      "y": 90
+    },
+    {
+      "id": "r",
+      "name": {
+        "ja": "腎機能の低下",
+        "en": "Poor kidney function"
+      },
+      "role": "measured",
+      "x": 540,
+      "y": 110
+    },
+    {
+      "id": "d",
+      "name": {
+        "ja": "主治医の方針",
+        "en": "Doctor's policy"
+      },
+      "role": "unmeasured",
+      "x": 200,
+      "y": 165
+    },
+    {
+      "id": "x",
+      "name": {
+        "ja": "薬",
+        "en": "Drug"
+      },
+      "role": "exposure",
+      "x": 150,
+      "y": 285
+    },
+    {
+      "id": "b",
+      "name": {
+        "ja": "血圧の低下",
+        "en": "Lower BP"
+      },
+      "role": "measured",
+      "x": 340,
+      "y": 310
+    },
+    {
+      "id": "y",
+      "name": {
+        "ja": "入院の予防",
+        "en": "No admission"
+      },
+      "role": "outcome",
+      "x": 530,
+      "y": 400
+    },
+    {
+      "id": "v",
+      "name": {
+        "ja": "検査の回数",
+        "en": "Number of tests"
+      },
+      "role": "measured",
+      "x": 230,
+      "y": 430
+    }
+  ],
+  "edges": [
+    {
+      "from": "a",
+      "to": "x",
+      "effect": 0.3
+    },
+    {
+      "from": "a",
+      "to": "r",
+      "effect": 0.5
+    },
+    {
+      "from": "r",
+      "to": "x",
+      "effect": 0.3
+    },
+    {
+      "from": "r",
+      "to": "y",
+      "effect": -0.45
+    },
+    {
+      "from": "i",
+      "to": "d",
+      "effect": 0.5
+    },
+    {
+      "from": "d",
+      "to": "x",
+      "effect": 0.3
+    },
+    {
+      "from": "x",
+      "to": "b",
+      "effect": 0.55
+    },
+    {
+      "from": "b",
+      "to": "y",
+      "effect": 0.4
+    },
+    {
+      "from": "x",
+      "to": "v",
+      "effect": 0.4
+    },
+    {
+      "from": "y",
+      "to": "v",
+      "effect": -0.4
+    }
+  ],
+  "expected": {
+    "minimalSets": [["r"]]
+  }
+}

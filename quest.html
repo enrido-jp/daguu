@@ -1,0 +1,24 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>打偶 図の推理(試作)</title>
+<link rel="stylesheet" href="css/quest.css">
+</head>
+<body>
+<header>
+<h1>打偶<small>DAGUU 図の推理(試作)</small></h1>
+<p class="lead">隠れている「本当の図」を推理して、薬の本当の働きを取り出します。図の矢印は、原因から結果へ引きます(このような図をDAGと呼びます)。</p>
+<div class="row"><a href="board.html">先に図の読み方を練習する(からくりのDAG)</a></div>
+</header>
+<main class="wrap" id="main">
+<div class="left"><div class="box stage"><svg id="sv" role="group" aria-label="描いている図"></svg><canvas id="cv" aria-hidden="true"></canvas></div><div class="box jp" id="jp" hidden></div><div class="box legend" id="lg"></div></div>
+<div class="side"><div id="ui"></div></div>
+</main>
+<div id="ex" style="max-width:1240px;margin:auto;padding:0 16px 16px"></div>
+<script src="src/lang.js"></script>
+<script src="src/problems.js"></script><script src="src/dagsim.js"></script><script src="src/dagquest.js"></script><script src="src/figjump.js"></script>
+<script src="src/pages/quest.js"></script>
+</body>
+</html>

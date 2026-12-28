@@ -1,0 +1,107 @@
+{
+  "format": 1,
+  "kind": "read",
+  "author": "円理堂 (enrido)",
+  "license": "CC-BY-4.0",
+  "fictional": true,
+  "sources": [],
+  "title": {
+    "ja": "一つで二本を止める",
+    "en": "One variable stops two paths"
+  },
+  "hint": {
+    "ja": "すべての裏の道が通る変数を探してください。",
+    "en": "Look for a variable that every back-door path goes through."
+  },
+  "explanation": {
+    "ja": "2本の裏の道は、どちらも重症度を通って薬に入ります。重症度だけで両方が閉じます。体質や合併症まで集める必要はありません。",
+    "en": "Both back-door paths enter the drug through severity. Severity alone closes both. There is no need to collect constitution or comorbidity."
+  },
+  "nodes": [
+    {
+      "id": "u",
+      "name": {
+        "ja": "体質",
+        "en": "Constitution"
+      },
+      "role": "measured",
+      "x": 360,
+      "y": 45
+    },
+    {
+      "id": "s",
+      "name": {
+        "ja": "重症度",
+        "en": "Severity"
+      },
+      "role": "measured",
+      "x": 220,
+      "y": 140
+    },
+    {
+      "id": "c",
+      "name": {
+        "ja": "合併症",
+        "en": "Comorbidity"
+      },
+      "role": "measured",
+      "x": 540,
+      "y": 190
+    },
+    {
+      "id": "x",
+      "name": {
+        "ja": "薬",
+        "en": "Drug"
+      },
+      "role": "exposure",
+      "x": 160,
+      "y": 290
+    },
+    {
+      "id": "y",
+      "name": {
+        "ja": "回復",
+        "en": "Recovery"
+      },
+      "role": "outcome",
+      "x": 480,
+      "y": 420
+    }
+  ],
+  "edges": [
+    {
+      "from": "u",
+      "to": "s",
+      "effect": 0.5
+    },
+    {
+      "from": "u",
+      "to": "c",
+      "effect": 0.5
+    },
+    {
+      "from": "s",
+      "to": "x",
+      "effect": 0.5
+    },
+    {
+      "from": "s",
+      "to": "y",
+      "effect": -0.35
+    },
+    {
+      "from": "c",
+      "to": "y",
+      "effect": -0.35
+    },
+    {
+      "from": "x",
+      "to": "y",
+      "effect": 0.2
+    }
+  ],
+  "expected": {
+    "minimalSets": [["s"]]
+  }
+}

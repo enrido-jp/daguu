@@ -1,0 +1,26 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>DAGUU Study planner</title>
+<link rel="stylesheet" href="css/plan.css">
+</head>
+<body>
+<header>
+<h1>DAGUU<small>Study planner</small></h1>
+<p class="lead">Draw the causes and effects you have in mind for your study. The planner shows which variables to adjust for, and what that answer rests on. </p>
+<p class="note">Everything you enter stays in this browser. Nothing is sent anywhere. Do not enter data about individual patients. </p>
+<div class="row steps" id="steps"></div>
+</header>
+<main class="wrap" id="main">
+<div class="left" id="left"><div class="box stage"><svg id="sv" role="group" aria-label="Your diagram"></svg></div><div class="box legend" id="lg"></div></div>
+<div class="side"><div id="ui"></div></div>
+</main>
+<div id="msg" role="status"></div><div id="paper"></div>
+<input type="file" id="file" accept=".json,application/json" hidden>
+<script src="src/lang.js"></script>
+<script src="src/problems.js"></script><script src="src/en/dagsim.js"></script><script src="src/en/dagplan.js"></script>
+<script src="src/en/pages/plan.js"></script>
+</body>
+</html>
