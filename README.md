@@ -2,7 +2,7 @@
 
 **Draw a causal diagram, let people flow through it, and see what your answer rests on.**
 
-[日本語の説明はこちら](README.ja.md)
+**[Try it in your browser](https://enrido-jp.github.io/daguu/)** | [日本語の説明はこちら](README.ja.md)
 
 DAGUU is a set of small browser tools for learning and planning with causal diagrams (DAGs, directed acyclic
 graphs). It runs entirely in your browser, in English and Japanese. Nothing you enter is sent anywhere.
@@ -20,7 +20,9 @@ graphs). It runs entirely in your browser, in English and Japanese. Nothing you 
 
 ## Try it
 
-Download or clone the repository and open `index.html`. There is nothing to install.
+Open <https://enrido-jp.github.io/daguu/>. There is nothing to install.
+
+To use it offline, download or clone the repository and open `index.html`.
 
 ## What "valid" means here
 
