@@ -61,7 +61,7 @@
  "取ったもの: DAG(図1)と、仮想の1,350人の人数(表1〜3)": "What was taken: the DAG (Figure 1) and the counts of the 1,350 hypothetical people (Tables 1 to 3)",
  "この偏りは一部の説明にはなるが、主な説明にはなりにくい、とする論文": "A paper arguing that this bias explains part of the paradox but is unlikely to be the main explanation",
  "この偏りだけでもパラドックスを説明できる、とする論文": "A paper arguing that this bias alone can explain the paradox",
- "未測定の原因の強さは、論文の6つの割合に合うように探した一例です。死亡を48ポイント増やす、とても強い原因を置いています。論文の表3は、肥満で生存した人が合計と合わないので(465人)、合計から求めた460人を使いました。実際の肥満のパラドックスがこの偏りだけで説明できるかは、論文の間で意見が分かれています。": "The strength of the unmeasured cause is one example found to match the six proportions in the paper. It is a very strong cause that raises death by 48 points. In Table 3 of the paper, the number of obese survivors (465) does not match the total, so 460, worked out from the total, was used. Papers disagree on whether this bias alone explains the real obesity paradox.",
+ "未測定の原因の強さは、論文の6つの割合に合うように探した一例です。死亡を48ポイント増やす、とても強い原因を置いています。論文の表3は、肥満の人の合計(615人)が、死亡と生存の人数の和と合いません。表1と表2から求めた620人を使いました。実際の肥満のパラドックスがこの偏りだけで説明できるかは、論文の間で意見が分かれています。": "The strength of the unmeasured cause is one example found to match the six proportions in the paper. It is a very strong cause that raises death by 48 points. In Table 3 of the paper, the total for obese people (615) does not match the sum of deaths and survivors, so 620, worked out from Tables 1 and 2, was used. Papers disagree on whether this bias alone explains the real obesity paradox.",
  "体重に合わせて量を決める": "Setting the dose by body weight",
  "体重": "Weight",
  "薬の量": "Dose",

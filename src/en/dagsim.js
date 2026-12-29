@@ -780,7 +780,7 @@
         ["sperrin", "A paper arguing that this bias explains part of the paradox but is unlikely to be the main explanation"],
         ["viallon", "A paper arguing that this bias alone can explain the paradox"],
       ],
-      nt: "The strength of the unmeasured cause is one example found to match the six proportions in the paper. It is a very strong cause that raises death by 48 points. In Table 3 of the paper, the number of obese survivors (465) does not match the total, so 460, worked out from the total, was used. Papers disagree on whether this bias alone explains the real obesity paradox. ",
+      nt: "The strength of the unmeasured cause is one example found to match the six proportions in the paper. It is a very strong cause that raises death by 48 points. In Table 3 of the paper, the total for obese people (615) does not match the sum of deaths and survivors, so 620, worked out from Tables 1 and 2, was used. Papers disagree on whether this bias alone explains the real obesity paradox. ",
     },
   ];
   // sel を渡すと、その変数が「記録に残る条件」になる(病気の人だけを見る)
