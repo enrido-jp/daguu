@@ -68,6 +68,12 @@ clues and an explanation. The answer is checked automatically. See [CONTRIBUTING
 
 - It covers the total effect of one exposure on one outcome. Time-varying treatment, direct effects, instruments and
   survival time are not covered.
+- It does not directly handle studies that select people by outcome, such as case-control studies. If you draw that
+  selection as a selection node in the free drawing mode of the mechanical DAG, DAGUU reports no valid adjustment set,
+  because it checks P(y|do(x)), not the odds ratio. If selection depends only on the outcome and the adjustment
+  variables, the odds ratio within levels of those variables is the same as in the source population. You can then draw
+  the source population without the selection node to consider what to adjust for. This does not work if selection also
+  depends on the exposure.
 - In the yes/no pages, effects add up on the risk scale. Real data are not that simple.
 - The planner tests assumptions one at a time. It cannot tell you that a variable is missing or that the time order is wrong.
 - People, drugs and numbers are made up unless a source is shown. This is not medical advice.

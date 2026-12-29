@@ -46,6 +46,8 @@ median of 5 (interquartile range 4 to 7) would have made the adjustment set inva
 - The diagrams were written or generated for teaching. They are not a sample of published studies.
 - Only one arrow was changed at a time.
 - In these pages variables are yes/no and effects add up.
+- Selection by outcome (case-control sampling) is judged for P(y|do(x)) only. Whether an odds ratio could still be
+  estimated is not checked.
 
 ## Not checked yet
 
